@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make Planning Research Rigorous Again! - Practical Guide</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --border-color: #dee2e6;
+            --text-color: #333;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 15px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .authors {
+            background-color: var(--bg-color);
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            font-size: 0.95em;
+        }
+        
+        .intro {
+            background-color: #e8f4f8;
+            border-left: 4px solid var(--secondary-color);
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 4px;
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.8em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .practice-container {
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .practice-header {
+            background-color: var(--bg-color);
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s;
+            user-select: none;
+        }
+        
+        .practice-header:hover {
+            background-color: #e9ecef;
+        }
+        
+        .practice-title {
+            font-weight: 600;
+            color: var(--accent-color);
+            font-size: 1.1em;
+        }
+        
+        .practice-number {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            margin-right: 10px;
+        }
+        
+        .toggle-icon {
+            font-size: 1.2em;
+            transition: transform 0.3s;
+            color: var(--secondary-color);
+        }
+        
+        .practice-container.open .toggle-icon {
+            transform: rotate(90deg);
+        }
+        
+        .practice-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .practice-container.open .practice-content {
+            max-height: 1000px;
+            transition: max-height 0.5s ease-in;
+        }
+        
+        .practice-body {
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            background-color: white;
+        }
+        
+        .expand-all-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-bottom: 20px;
+            transition: background-color 0.3s;
+        }
+        
+        .expand-all-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .toc {
+            background-color: var(--bg-color);
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+        
+        .toc h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .toc ul {
+            list-style: none;
+        }
+
+        .fundamentals-list {
+            margin-left: 2.25em;
+            padding-left: 1.5em;
+        }
+
+        .fundamentals-list li {
+            margin-bottom: 0.35em;
+        }
+        
+        .toc li {
+            margin-bottom: 8px;
+        }
+        
+        .toc a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+        
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        .subtitle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .subtitle-row .subtitle {
+            margin-bottom: 0;
+        }
+        .paper-link {
+            display: inline-block;
+            white-space: nowrap;
+            background-color: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 0.95em;
+            transition: background-color 0.3s;
+        }
+        .paper-link:hover,
+        .paper-link:focus {
+            background-color: #2980b9;
+            text-decoration: none;
+        }
+        .resources-section {
+            background-color: var(--bg-color);
+            border-radius: 6px;
+            padding: 24px;
+            margin-top: 36px;
+        }
+        .resource-category {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 18px 20px;
+            margin: 18px 0;
+        }
+        .resource-category h3 {
+            color: var(--primary-color);
+            margin-bottom: 12px;
+        }
+        .resource-category ul {
+            margin-left: 1.5em;
+        }
+        .resource-category li {
+            margin-bottom: 10px;
+        }
+        .resource-note {
+            color: #666;
+            font-size: 0.95em;
+        }
+        @media (max-width: 720px) {
+            .subtitle-row {
+                display: block;
+            }
+            .paper-link {
+                margin-top: 12px;
+            }
+        }
+
+        .intro.audience {
+            background-color: #eef8ef;
+            border-left-color: #2e7d32;
+        }
+        .intro.priority {
+            background-color: #fff7eb;
+            border-left-color: var(--accent-color);
+        }
+        .intro ol {
+            margin-left: 1.6em;
+            padding-left: 1.2em;
+        }
+        .intro li {
+            margin-bottom: 0.35em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Make Planning Research Rigorous Again!</h1>
+        <div class="subtitle-row">
+            <div class="subtitle">A practical guide for evaluating LLM-based planners</div>
+            <a class="paper-link" href="https://openreview.net/pdf?id=1DIUGkYfvY">Read the paper</a>
+        </div>
+        
+        <div class="authors">
+            <strong>Authors:</strong> Michael Katz (IBM), Harsha Kokel (IBM), Christian Muise (Queen's University), Shirin Sohrabi (IBM), Sarath Sreedharan (Colorado State University)
+            <br><strong>Venue:</strong> ICML 2026 Position Paper Track
+        </div>
+        
+        <div class="intro">
+            <h3>📌 About This Guide</h3>
+            <p>This guide summarizes practical recommendations from our ICML 2026 position paper, <em>Make Planning Research Rigorous Again!</em> Automated planning has developed more than six decades of methodology for defining planning problems, building planners, validating solutions, and evaluating systems.</p>
+            <p>As LLM-based planning becomes increasingly popular, many evaluations risk repeating pitfalls that the planning community has already encountered: unclear task semantics, benchmark contamination, mismatched baselines, unreliable validation, and incomplete reporting.</p>
+            <p><strong>Our position:</strong> LLM-based planning is promising, but progress will be clearer, faster, and more trustworthy if insights, tools, benchmarks, and evaluation protocols from automated planning are incorporated correctly.</p>
+        </div>
+
+        <div class="intro audience" id="audience">
+            <h3>Who this guide is for</h3>
+            <p>This guide is intended for researchers building LLM-based planners, reviewers evaluating LLM-planning papers, and practitioners designing benchmarks for planning, acting, tool use, or reasoning about actions and change.</p>
+        </div>
+
+        <div class="intro priority" id="priority-recommendations">
+            <h3>Highest-priority recommendations</h3>
+            <ol>
+                <li>Clearly specify the planning problem and assumptions.</li>
+                <li>Use independently checkable evaluation whenever possible.</li>
+                <li>Compare against strong, relevant baselines with matching guarantees.</li>
+                <li>Evaluate on diverse benchmarks with difficulty scaling and novelty controls.</li>
+                <li>Report full experimental budgets, including time, memory, LLM calls, tool calls, retries, and repairs.</li>
+            </ol>
+        </div>
+
+        <div class="intro" style="background-color:#f5f0fa; border-left-color:#7c5cd8;" id="alternative-views">
+            <h3>Counter-arguments — and our responses</h3>
+            <p>The paper explicitly addresses three opposing positions. Here is a brief summary of each and how we respond:</p>
+            <ol style="margin-left:1.6em; padding-left:1.2em; margin-top:0.6em;">
+                <li style="margin-bottom:0.6em;">
+                    <strong>LLM planning is a different problem.</strong>
+                    In open-world, natural-language settings the state/action space is underspecified and transition dynamics are not explicitly provided, so enforcing classical evaluation norms may mis-measure progress.
+                    <br><em>Our response:</em> Identify a well-defined variant that makes correctness checkable, then select baselines accordingly.
+                </li>
+                <li style="margin-bottom:0.6em;">
+                    <strong>Utility beats guarantees; success is what matters.</strong>
+                    Unsound methods paired with a validator and repeated until a valid solution is found can yield a practically reliable system—what matters is empirical performance under matched resource budgets.
+                    <br><em>Our response:</em> Valid solutions may be extremely sparse due to combinatorial growth, so the expected number of samples required can explode, making generate-and-validate an ineffective general remedy. Report acceptance rates and budgets, and apply novelty controls before making broad planning claims.
+                </li>
+                <li style="margin-bottom:0.6em;">
+                    <strong>Contamination is inevitable; use harder, more robust evaluations instead.</strong>
+                    Focusing on "clean" static test sets can be brittle; fresh instance generation, distribution shifts, and interactive tasks are more robust to memorization.
+                    <br><em>Our response:</em> We agree evaluations must be robust to contamination, but "harder" should not mean less well-defined or less diagnostic. "Harder" benchmarks often introduce <em>ill-defined validation</em> and <em>capability entanglement</em>, making it unclear what is being measured. The planning community already provides mature protocols for robust, diagnostic evaluation—these should be adopted rather than replaced.
+                </li>
+            </ol>
+        </div>
+
+<button class="expand-all-btn" onclick="toggleAll()">Expand All Best Practices</button>
+        
+        <div class="toc">
+            <h3>📑 Table of Contents</h3>
+            <ul>
+                <li><a href="#intro">Planning Fundamentals</a></li>
+                <!-- <li><a href="#audience">Who this guide is for</a></li>
+                <li><a href="#priority-recommendations">Highest-priority recommendations</a></li>
+                <li><a href="#fundamentals">Planning Fundamentals Best Practices</a></li> -->
+                <li><a href="#complexity">Problems, Algorithms, and Complexity</a></li>
+                <li><a href="#data">The Data</a></li>
+                <li><a href="#tools">Tools From The Planning Community</a></li>
+                <li><a href="#evaluation">Evaluating Planners</a></li>
+                <li><a href="#resources">Resources</a></li>
+            </ul>
+        </div>
+
+        <div class="section" id="intro">
+            <h2>Planning Fundamentals</h2>
+            <p>Before diving into best practices, let's establish some fundamental concepts from automated planning.</p>
+            <br>
+            <h3>What is Classical Planning?</h3>
+            <p>A classical planning problem is formally defined as a tuple <strong>S = ⟨S, s₀, S_G, A, f, c⟩</strong> where:</p>
+            <ul class="fundamentals-list">
+                <li><strong>S</strong> is a finite and discrete state space</li>
+                <li><strong>s₀ ∈ S</strong> is a known initial state</li>
+                <li><strong>S_G ⊆ S</strong> is a set of goal states</li>
+                <li><strong>A</strong> is a set of actions; A(s) ⊆ A applicable in each s ∈ S</li>
+                <li><strong>f</strong> is a deterministic transition function, where s' = f(a, s) for a ∈ A(s)</li>
+                <li><strong>c</strong> is non-negative action costs, c(a, s)</li>
+            </ul>
+            <p>The solution is a sequence of applicable actions that maps s₀ into S_G.</p>
+            
+            <br>
+            <h3>Planning Problem Variants</h3>
+            <p>Relaxing classical assumptions introduces multiple planning variants:</p>
+            <ul class="fundamentals-list">
+                <li><strong>Conformant planning:</strong> Initial state is uncertain</li>
+                <li><strong>Probabilistic planning:</strong> Action dynamics is probabilistic</li>
+                <li><strong>Non-deterministic planning (FOND):</strong> Action dynamics is non-deterministic</li>
+                <li><strong>Temporal planning:</strong> Actions have durations and temporal constraints</li>
+                <li><strong>Numeric planning:</strong> Actions can affect numeric state variables</li>
+                <li><strong>HTN planning:</strong> Hierarchical decomposition of high-level tasks into sub-tasks</li>
+                <li><strong>Planning with preferences:</strong> Soft and hard constraints to optimize</li>
+            </ul>
+            
+            <br>
+            <h3>Planning Languages</h3>
+            <ul class="fundamentals-list">
+                <li><strong>PDDL (Planning Domain Definition Language)</strong>: the de facto standard representation language, introduced with the International Planning Competition (IPC) in 1998; works for classical planning, numeric, preferences, conformant, FOND, temporal, and more; separates knowledge into a PDDL domain and PDDL problem</li>
+                <li><strong>RDDL/PPDDL</strong>: for probabilistic planning tasks</li>
+                <li><strong>HDDL</strong>: for hierarchical planning</li>
+                <li><strong>ANML</strong>: for timeline-based planning</li>
+            </ul>
+            
+            <h3 style="margin-top: 40px; margin-bottom: 20px; color: #2c3e50;">Best Practices</h3>
+
+            <div class="practice-container">
+                <div class="practice-header" onclick="togglePractice(this)">
+                    <div>
+                        <span class="practice-title">Define Your State and Action Spaces Formally</span>
+                    </div>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="practice-content">
+                    <div class="practice-body">
+                        <p><span style="font-size: 1.05em;">Identify a well-defined variant of your problem with mathematically precise state and action spaces.</span><br><strong>Why:</strong> Without formal definitions, you cannot verify correctness, compare methods fairly, or build upon results.<br><strong>How:</strong> Specify states, actions with preconditions/effects, goals, and transition functions explicitly—even if the state space is infinite, it must be well-defined.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="practice-container">
+                <div class="practice-header" onclick="togglePractice(this)">
+                    <div>
+                        <span class="practice-title">Match Your Tools to Your Problem Structure</span>
+                    </div>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="practice-content">
+                    <div class="practice-body">
+                        <p><span style="font-size: 1.05em;">Before using planning tools, verify your problem has sequential structure where action order matters.</span><br><strong>Why:</strong> Problems like SAT and Sudoku can be represented as planning but are better solved by different search procedures.<br><strong>How:</strong> Ask: Does the order of decisions matter? Are there action dependencies? If not, use CSP/SAT solvers as baselines instead of planners.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="complexity">
+            <h2>Problems, Algorithms, and Complexity</h2>
+            <p style="margin-bottom: 20px; font-size: 1.1em; color: #555;">Understanding computational complexity and algorithmic guarantees is crucial for fair comparisons and meaningful results.</p>
+            <h3 style="margin-top: 30px; margin-bottom: 20px; color: #2c3e50;">Best Practices</h3>
+
+            <div class="practice-container">
+                <div class="practice-header" onclick="togglePractice(this)">
+                    <div>
+                        <span class="practice-title">Always Validate Unsound Methods</span>
+                    </div>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="practice-content">
+                    <div class="practice-body">
+                        <p><span style="font-size: 1.05em;">If your method doesn't guarantee correctness, pair it with an independent sound validator.</span><br><strong>Why:</strong> Unsound methods may produce invalid solutions.<br><strong>How:</strong><div style="display: inline-block; vertical-align: top; margin-left: 0.6em;"><ul style="margin: 0; padding-left: 3.6em;"><li>Use established validators like VAL for PDDL</li><li>Separate validation from generation code</li><li>Report the complexity of your procedure, e.g., if repeat until passed validation, report how many times would run on expectation</li><li>Document what guarantees your method provides</li></ul></div></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="practice-container">
+                <div class="practice-header" onclick="togglePractice(this)">
+                    <div>
+                        <span class="practice-title">Compare Methods with Matching Guarantees</span>
+                    </div>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="practice-content">
+                    <div class="practice-body">
+                        <p><span style="font-size: 1.05em;">Only compare planners that solve the same computational problem (e.g., cost-optimal vs. cost-optimal).</span><br><strong>Why:</strong> Different problems have different complexity classes and require different algorithms.<br><strong>How:</strong><div style="display: inline-block; vertical-align: top; margin-left: 0.6em;"><ul style="margin: 0; padding-left: 3.6em;"><li>Clearly state which problem you're solving</li><li>Select baselines targeting the same problem</li><li>If comparing across types, explicitly justify why</li><li>Report the guarantees each method provides</li></ul></div></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="practice-container">
+                <div class="practice-header" onclick="togglePractice(this)">
+                    <div>
+                        <span class="practice-title">Understand and Justify The Planner Choices</span>
+                    </div>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="practice-content">
+                    <div class="practice-body">
+                        <p><span style="font-size: 1.05em;">For cost-optimal planning, use A* only with admissible heuristics. For non-optimal planning, you rarely want to use A*.</span><br><strong>Why:</strong> A* with inadmissible heuristics loses optimality guarantees; A* for satisficing wastes effort proving optimality.<br><strong>How:</strong> Match algorithm to problem: A* + admissible heuristic for optimal; non-optimal search (e.g., GBFS, wA*) for satisficing; fast methods for agile.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="practice-container">
+                <div class="practice-header" onclick="togglePractice(this)">
+                    <div>
+                        <span class="practice-title">Validate Regressed States Carefully</span>
+                    </div>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="practice-content">
+                    <div class="practice-body">
+                        <p><span style="font-size: 1.05em;">When using regression, validate that generated states satisfy domain constraints and are reachable.</span><br><strong>Why:</strong> Regression creates spurious states that may be invalid or unreachable.<br><strong>How:</strong><div style="display: inline-block; vertical-align: top; margin-left: 0.6em;"><ul style="margin: 0; padding-left: 3.6em;"><li>Check states satisfy domain constraints</li><li>Use mutex reasoning to detect invalid states</li><li>Verify reachability when possible</li><li>Always validate final plans forward from initial state</li></ul></div></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="data">
+            <h2>The Data</h2>
+            <p style="margin-bottom: 20px; font-size: 1.1em; color: #555;">High-quality, uncontaminated data with proper validation is essential for reliable evaluation.</p>
+            <h3 style="margin-top: 30px; margin-bottom: 20px; color: #2c3e50;">Best Practices</h3>
+
+            <div class="practice-container">
+                <div class="practice-header" onclick="togglePractice(this)">
+                    <div>
+                        <span class="practice-title">Match Benchmark Difficulty to Your Problem Type</span>
+                    </div>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="practice-content">
+                    <div class="practice-body">
+                        <p><span style="font-size: 1.05em;">Select IPC instances appropriate for your planning problem type (optimal/satisficing/agile).</span><br><strong>Why:</strong> Instances challenging for optimal planning may be trivial for satisficing.<br><strong>How:</strong><div style="display: inline-block; vertical-align: top; margin-left: 0.6em;"><ul style="margin: 0; padding-left: 3.6em;"><li>Use the autoscale tool to generate appropriate difficulty levels</li><li>Test on diverse domains</li><li>Report coverage, quality, and scaling behavior</li><li>Understand what each domain tests</li></ul></div></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="practice-container">
+                <div class="practice-header" onclick="togglePractice(this)">
+                    <div>
+                        <span class="practice-title">Generate Fresh Instances to Avoid Contamination</span>
+                    </div>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="practice-content">
+                    <div class="practice-body">
+                        <p><span style="font-size: 1.05em;">Use instance generators to create fresh, unseen test data.</span><br><strong>Why:</strong> Public benchmarks and internet-scraped data may be in training sets, inflating performance.<br><strong>How:</strong><div style="display: inline-block; vertical-align: top; margin-left: 0.6em;"><ul style="margin: 0; padding-left: 3.6em;"><li>Use PDDL generators (50+ domains available)</li><li>Create novel domains if need to guarantee unseen domains</li><li>Document data provenance</li><li>Avoid scraping from public websites</li><li>Report contamination risks honestly</li></ul></div></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="practice-container">
+                <div class="practice-header" onclick="togglePractice(this)">
+                    <div>
+                        <span class="practice-title">Provide Independent, Deterministic Validators</span>
+                    </div>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="practice-content">
+                    <div class="practice-body">
+                        <p><span style="font-size: 1.05em;">Create sound, independent validators for your benchmarks—avoid LLM-as-judge for planning.</span><br><strong>Why:</strong> Planning requires precise logical reasoning; LLMs may miss constraint violations.<br><strong>How:</strong><div style="display: inline-block; vertical-align: top; margin-left: 0.6em;"><ul style="margin: 0; padding-left: 3.6em;"><li>Separate validation logic from solver</li><li>Check action applicability, state transitions, and goal achievement</li><li>Make validation auditable</li><li>Manually verify samples from datasets</li></ul></div></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="practice-container">
+                <div class="practice-header" onclick="togglePractice(this)">
+                    <div>
+                        <span class="practice-title">Use Structure-Aware Train-Test Splits</span>
+                    </div>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="practice-content">
+                    <div class="practice-body">
+                        <p><span style="font-size: 1.05em;">Partition data by problem size or plan length, not randomly; verify test instances are structurally different.</span><br><strong>Why:</strong> Generators may produce isomorphic instances; random splits cause data leakage.<br><strong>How:</strong><div style="display: inline-block; vertical-align: top; margin-left: 0.6em;"><ul style="margin: 0; padding-left: 3.6em;"><li>Split by object count or plan length (e.g., train: 3-7 objects, test: 7-20)</li><li>Verify test problems require different reasoning, cannot be solved using the same simple procedure</li><li>Check that complexity actually increases (e.g., plan length not artificially capped)</li></ul></div></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="tools">
+            <h2>Tools From The Planning Community</h2>
+            <p style="margin-bottom: 20px; font-size: 1.1em; color: #555;">The planning community has developed sophisticated tools—using them correctly is critical.</p>
+            <h3 style="margin-top: 30px; margin-bottom: 20px; color: #2c3e50;">Best Practices</h3>
+
+            <div class="practice-container">
+                <div class="practice-header" onclick="togglePractice(this)">
+                    <div>
+                        <span class="practice-title">Fully Specify Your Planner Configuration</span>
+                    </div>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="practice-content">
+                    <div class="practice-body">
+                        <p><span style="font-size: 1.05em;">Always state the exact planner configuration and which computational problem it solves.</span><br><strong>Why:</strong> "Fast Downward" alone is insufficient—it could be optimal, satisficing, or agile.<br><strong>How:</strong> <div style="display: inline-block; vertical-align: top; margin-left: 0.6em;">Report:<ul style="margin: 0; padding-left: 3.6em;"><li>Planner name and version</li><li>Search algorithm</li><li>Heuristic function</li><li>Problem type being solved (optimal/satisficing/agile)</li><li>Any non-standard configurations</li></ul></div></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="practice-container">
+                <div class="practice-header" onclick="togglePractice(this)">
+                    <div>
+                        <span class="practice-title">Preserve Static Information for LLM-Based Planners</span>
+                    </div>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="practice-content">
+                    <div class="practice-body">
+                        <p><span style="font-size: 1.05em;">When using grounding tools, preserve static information (maps, types) that LLMs may need.</span><br><strong>Why:</strong> Grounders remove information irrelevant to symbolic search but crucial for LLMs.<br><strong>How:</strong><div style="display: inline-block; vertical-align: top; margin-left: 0.6em;"><ul style="margin: 0; padding-left: 3.6em;"><li>Understand what your grounding tool is doing, what is preserved, what is removed</li><li>Manually preserve static predicates if needed</li><li>Consider using lifted representations</li><li>Test whether your LLM needs this information</li></ul></div></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="evaluation">
+            <h2>On Evaluating Planners</h2>
+            <p style="margin-bottom: 20px; font-size: 1.1em; color: #555;">Rigorous evaluation requires appropriate metrics, diverse benchmarks, and complete experimental details.</p>
+            <h3 style="margin-top: 30px; margin-bottom: 20px; color: #2c3e50;">Best Practices</h3>
+
+            <div class="practice-container">
+                <div class="practice-header" onclick="togglePractice(this)">
+                    <div>
+                        <span class="practice-title">Provide Complexity Analysis and Formal Guarantees</span>
+                    </div>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="practice-content">
+                    <div class="practice-body">
+                        <p><span style="font-size: 1.05em;">Document your method's computational complexity, soundness, completeness, and optimality properties.</span><br><strong>Why:</strong> Understanding complexity guides baseline selection and result interpretation.<br><strong>How:</strong> State the problem's complexity class, prove or clearly state your method's guarantees, clarify the target guarantees if full characterization is unavailable, and use this to justify baseline choices.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="practice-container">
+                <div class="practice-header" onclick="togglePractice(this)">
+                    <div>
+                        <span class="practice-title">Choose Metrics Matching Your Problem Type</span>
+                    </div>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="practice-content">
+                    <div class="practice-body">
+                        <p><span style="font-size: 1.05em;">Use coverage for optimal planning; use IPC score for satisficing/agile planning.</span><br><strong>Why:</strong> Coverage doesn't capture plan quality differences in non-optimal settings.<br><strong>How:</strong><div style="display: inline-block; vertical-align: top; margin-left: 0.6em;"><ul style="margin: 0; padding-left: 3.6em;"><li>For satisficing: report IPC score (c*/c where c* is best known cost and c is your plan cost)</li><li>For agile: use time-based IPC score</li><li>For optimal: coverage is appropriate</li><li>Always report on diverse domains</li></ul></div></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="practice-container">
+                <div class="practice-header" onclick="togglePractice(this)">
+                    <div>
+                        <span class="practice-title">Separate Validation from Generation Code</span>
+                    </div>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="practice-content">
+                    <div class="practice-body">
+                        <p><span style="font-size: 1.05em;">Implement validation as an independent module, not embedded in task code.</span><br><strong>Why:</strong> Embedded validation may miss errors like using disallowed actions.<br><strong>How:</strong><div style="display: inline-block; vertical-align: top; margin-left: 0.6em;"><ul style="margin: 0; padding-left: 3.6em;"><li>Create standalone validator checking: action applicability, allowed action set, state transitions, goal achievement</li><li>Make validation logic auditable</li><li>Test validator on known cases</li></ul></div></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="practice-container">
+                <div class="practice-header" onclick="togglePractice(this)">
+                    <div>
+                        <span class="practice-title">Do Not Claim Optimality Without Guarantees</span>
+                    </div>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="practice-content">
+                    <div class="practice-body">
+                        <p><span style="font-size: 1.05em;">Only report optimality metrics if your method guarantees optimal solutions.</span><br><strong>Why:</strong> Validating optimality in classical setting is PSPACE-complete; occasional optimal solutions don't imply guarantees.<br><strong>How:</strong><div style="display: inline-block; vertical-align: top; margin-left: 0.6em;"><ul style="margin: 0; padding-left: 3.6em;"><li>If your method is unsound or uses inadmissible heuristics, don't measure optimality</li><li>Report plan quality but not how many times it happened to find an optimal solution</li><li>Compare only to methods with matching guarantees</li></ul></div></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="practice-container">
+                <div class="practice-header" onclick="togglePractice(this)">
+                    <div>
+                        <span class="practice-title">Compare Search Effort Only with Matching Algorithms</span>
+                    </div>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="practice-content">
+                    <div class="practice-body">
+                        <p><span style="font-size: 1.05em;">Compare search effort (nodes expanded/generated) only when using the same search algorithm.</span><br><strong>Why:</strong> Different algorithms have different expansion strategies; comparisons across algorithms are meaningless.<br><strong>How:</strong><div style="display: inline-block; vertical-align: top; margin-left: 0.6em;"><ul style="margin: 0; padding-left: 3.6em;"><li>Use same search algorithm</li><li>Ensure algorithms provide same guarantees</li><li>Remember: A* is optimally efficient—claims of "better than A*" mean some guarantee was sacrificed</li></ul></div></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="practice-container">
+                <div class="practice-header" onclick="togglePractice(this)">
+                    <div>
+                        <span class="practice-title">Evaluate on Diverse, Existing Benchmarks</span>
+                    </div>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="practice-content">
+                    <div class="practice-body">
+                        <p><span style="font-size: 1.05em;">Test on multiple existing benchmark domains with varying difficulty; avoid introducing dataset and method together.</span><br><strong>Why:</strong> Single-domain or co-developed datasets risk evaluation bias.<br><strong>How:</strong><div style="display: inline-block; vertical-align: top; margin-left: 0.6em;"><ul style="margin: 0; padding-left: 3.6em;"><li>Use established planning benchmarks if possible (e.g., IPC benchmarks)</li><li>Test on diverse set of domains</li><li>Show scaling with difficulty</li><li>If new datasets used, justify why existing ones insufficient</li><li>Have independent validation</li></ul></div></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="practice-container">
+                <div class="practice-header" onclick="togglePractice(this)">
+                    <div>
+                        <span class="practice-title">Report Complete Experimental Details</span>
+                    </div>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="practice-content">
+                    <div class="practice-body">
+                        <p><span style="font-size: 1.05em;">Specify all experimental details: hardware, time/memory limits, LLM calls, tool versions.</span><br><strong>Why:</strong> Incomplete specifications prevent reproducibility and fair comparison.<br><strong>How:</strong> <div style="display: inline-block; vertical-align: top; margin-left: 0.6em;">Report:<ul style="margin: 0; padding-left: 3.6em;"><li>Hardware specs</li><li>Time and memory limits</li><li>Number and cost of LLM calls</li><li>Planner configurations</li><li>All tool versions</li><li>Random seeds if applicable</li></ul></div></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    
+        <div class="section resources-section" id="resources">
+            <h2>Resources</h2>
+            <p class="resource-note">The following links are drawn from the paper and grouped by how readers are likely to use them.</p>
+
+            <div class="resource-category">
+                <h3>Paper and tutorials</h3>
+                <ul>
+                    <li><a href="https://planning-llm-era.github.io">Planning in the Era of Language Models</a>: a NeurIPS 2025 tutorial on planning with language models.</li>
+                    <li><a href="https://aiplanning-tutorial.github.io">Classical planning tutorial</a>: an AAAI/IJCAI tutorial, general entry point for readers new to classical planning.</li>
+                    <li><a href="https://sites.google.com/fbk.eu/uptutorial">Unified Planning tutorial</a>: useful for modeling and invoking planners programmatically.</li>
+                    <li><a href="https://pyrddlgym-project.github.io/AAAI24-lab">RDDL and PyRDDLGym tutorial</a>: useful for probabilistic planning and RDDL background.</li>
+                    <li><a href="https://mp-tutorial.github.io">Multiple-plans tutorial</a>: relevant for top-k, top-quality, and diverse planning settings.</li>
+                    <li><a href="https://icaps23.icaps-conference.org/program/tutorials/model">Learning planning models tutorial</a>: relevant to LLM-based model generation and learning planning representations.</li>
+                </ul>
+            </div>
+
+            <div class="resource-category">
+                <h3>Modeling, solving, and validation</h3>
+                <ul>
+                    <li><a href="https://editor.planning.domains/">Planning.Domains editor</a>: useful for quick PDDL prototyping.</li>
+                    <li><a href="https://solver.planning.domains/">Planning.Domains solver service</a>: useful online planner service for simple experiments.</li>
+                    <li><a href="https://marketplace.visualstudio.com/items?itemName=jan-dolejsi.pddl">VS Code PDDL plugin</a>: useful for writing and debugging PDDL.</li>
+                    <li><a href="https://pypi.org/project/planutils/">planutils</a>: practical entry point for running planners and planning tools.</li>
+                    <li><a href="https://github.com/aiplan4eu/unified-planning">Unified Planning</a>: library for modeling, manipulating, and solving planning problems.</li>
+                    <li><a href="https://www.fast-downward.org">Fast Downward</a>: widely used planning system. Always report the exact configuration used.</li>
+                    <li><a href="https://pypi.org/project/pyperplan">Pyperplan</a>: useful for education and prototyping. The paper cautions that it should not be used for experimental comparison.</li>
+                    <li><a href="https://pypi.org/project/forbiditerative">Forbid Iterative</a>: diverse planner available as a python package, also useful for obtaining problem landmarks and various graph-based representations of planning problems.</li>
+                    <li><a href="https://pypi.org/project/kstar-planner">K* planner</a>: State-of-the-art top-k/top-quality planner, available as a python package.</li>
+                    <li><a href="https://github.com/speckdavid/symk">SymK planner</a>: symbolic top-k planner that supports many PDDL features.</li>
+                    <li><a href="https://github.com/KCL-Planning/VAL">VAL</a> and <a href="https://github.com/patrikhaslum/INVAL">INVAL</a>:  independent PDDL plan validators, useful for independently checking PDDL plans.</li>
+                </ul>
+            </div>
+
+            <div class="resource-category">
+                <h3>Benchmarks, generators, and parsing</h3>
+                <ul>
+                    <li><a href="https://github.com/AI-Planning/autoscale">autoscale</a>: useful for generating benchmark instances with controlled difficulty.</li>
+                    <li><a href="https://github.com/AI-Planning/pddl-generators">PDDL generators</a>: useful for fresh instance generation and novelty controls.</li>
+                    <li><a href="https://doi.org/10.5281/zenodo.6382173">PDDL generators Zenodo DOI</a>: archival reference for the PDDL generators.</li>
+                    <li><a href="https://github.com/ai-planning/pddl">Python pddl library</a>: useful for parsing, modifying, and generating PDDL.</li>
+                    <li><a href="https://github.com/AI-Planning/tarski-lite">Tarski-lite</a>: lightweight parser wrapper for planning tasks.</li>
+                    <li><a href="https://github.com/aig-upf/tarski">Tarski</a>: planning modeling framework.</li>
+                    <li><a href="https://gitlab.com/danfis/cpddl">CPDDL</a>: planning library for task manipulation and related tooling.</li>
+                </ul>
+            </div>
+        </div>
+</div>
+    
+    <script>
+        function togglePractice(header) {
+            const container = header.parentElement;
+            container.classList.toggle('open');
+        }
+        
+        let allExpanded = false;
+        function toggleAll() {
+            const containers = document.querySelectorAll('.practice-container');
+            const btn = document.querySelector('.expand-all-btn');
+            
+            allExpanded = !allExpanded;
+            
+            containers.forEach(container => {
+                if (allExpanded) {
+                    container.classList.add('open');
+                } else {
+                    container.classList.remove('open');
+                }
+            });
+            
+            btn.textContent = allExpanded ? 'Collapse All Best Practices' : 'Expand All Best Practices';
+        }
+    </script>
+</body>
+</html>
